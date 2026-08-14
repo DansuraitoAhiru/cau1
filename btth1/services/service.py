@@ -32,9 +32,9 @@ def login_user(username: str, password: str, db: Session):
     try:
         user = db.query(UserModel).filter(UserModel.username == username).first()
         if not user:
-            raise(status.HTTP_401_UNAUTHORIZED, "Invalid username or password")
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid username or password")
         if not verify_password(password, user.password_hash):
-            raise(status.HTTP_401_UNAUTHORIZED, "Invalid username or password")
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid username or password")
         
         token = create_acccess_token(username)
         return token
